@@ -16,6 +16,7 @@ const TextInputField = ({
   fieldName,
   optionalPressableText,
   optionalPressableCallback,
+  optionalTextClassName,
   styleProps,
   inputRef,
   InputComponent = TextInput,
@@ -24,6 +25,7 @@ const TextInputField = ({
   fieldName?: string;
   optionalPressableText?: string;
   optionalPressableCallback?: () => void;
+  optionalTextClassName?: string;
   styleProps?: TextStyle;
   inputRef?: InputRef;
   InputComponent?: React.ComponentType<any>;
@@ -47,7 +49,7 @@ const TextInputField = ({
               }
             >
               <FontText
-                className={`text-lg ${optionalPressableCallback ? "font-normal text-ut-bluebonnet" : ""}`}
+                className={`text-lg ${optionalPressableCallback ? "font-normal text-ut-bluebonnet" : ""} ${optionalTextClassName ?? ""}`}
               >
                 {optionalPressableText}
               </FontText>

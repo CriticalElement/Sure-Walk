@@ -167,6 +167,7 @@ const GroupRide = () => {
                   fieldName="UT EID"
                   optionalPressableText="No UT EID?"
                   optionalPressableCallback={() => setAddingUserType("guest")}
+                  optionalTextClassName="underline"
                   value={utEID}
                   onChangeText={setUTEID}
                   maxLength={10}
@@ -182,6 +183,9 @@ const GroupRide = () => {
                   addingUserType === "guest"
                     ? () => setAddingUserType("ut-affiliated")
                     : undefined
+                }
+                optionalTextClassName={
+                  addingUserType === "guest" ? "underline" : undefined
                 }
                 value={firstName}
                 onChangeText={setFirstName}
@@ -200,7 +204,8 @@ const GroupRide = () => {
               <View className="flex-col gap-2 mb-2">
                 <TextInputField
                   fieldName="Phone Number"
-                  optionalPressableText="*Optional"
+                  optionalPressableText="Optional"
+                  optionalTextClassName="text-gray-400"
                   value={phoneNumber}
                   onChangeText={setPhoneNumber}
                   maxLength={14}

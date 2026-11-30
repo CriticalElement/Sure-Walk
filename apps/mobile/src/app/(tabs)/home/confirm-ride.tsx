@@ -147,7 +147,7 @@ const ConfirmRide = () => {
             <View className="flex-col gap-4">
               <View className="flex-row w-full justify-between items-center">
                 <FontText className="text-xl font-medium">
-                  Pick-up and drop-off
+                  Pick-up and Drop-off
                 </FontText>
                 <OutlineButton
                   title="Edit"
@@ -164,7 +164,7 @@ const ConfirmRide = () => {
             {/* ride members */}
             <View className="flex-col gap-4">
               <View className="flex-row w-full justify-between items-center">
-                <FontText className="text-xl font-medium">People</FontText>
+                <FontText className="text-xl font-medium">Riders</FontText>
                 <OutlineButton
                   title="Edit"
                   onPress={() => router.navigate("/home/group-ride")}
@@ -195,7 +195,7 @@ const ConfirmRide = () => {
           submitting
             ? "Submitting..."
             : confirmEnabled
-              ? "Confirm"
+              ? "Book Ride"
               : "Scroll down to confirm"
         }
         onPress={() => submitRide()}

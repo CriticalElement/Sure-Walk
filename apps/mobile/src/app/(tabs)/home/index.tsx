@@ -870,7 +870,23 @@ const Home = () => {
                       Start typing a location name for results
                     </FontText>
                   </>
-                )) || <FontText className="text-xl">No results</FontText>}
+                )) || (
+                  <View className="flex-col items-center gap-2">
+                    <FontText className="text-xl text-center">
+                      No results. Ensure your pickup is within on-campus
+                      boundaries.
+                    </FontText>
+                    <TouchableOpacity
+                      onPress={() =>
+                        router.navigate("/(tabs)/profile/guidelines")
+                      }
+                    >
+                      <FontText className="text-lg text-ut-bluebonnet underline">
+                        View Guidelines
+                      </FontText>
+                    </TouchableOpacity>
+                  </View>
+                )}
               </View>
             }
             renderItem={({ index, item }) => (
