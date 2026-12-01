@@ -21,7 +21,7 @@ jobs:
         run: pnpm install
       - name: Build web app
         run: cd apps/web && pnpm opennextjs-cloudflare build
-      - name: Run migrations
+      - name: Run migrations (prod)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -29,10 +29,26 @@ jobs:
           workingDirectory: apps/web
           packageManager: pnpm
           command: d1 migrations apply lifts-db --remote
-      - name: Deploy to Cloudflare Workers
+      - name: Run migrations (preview)
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: apps/web
           packageManager: pnpm
+          command: d1 migrations apply lifts-preview-db --remote --config wrangler.preview-migrations.jsonc
+      - name: Deploy to Cloudflare Workers (prod)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/web
+          packageManager: pnpm
+      - name: Deploy to Cloudflare Workers (preview)
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: apps/web
+          packageManager: pnpm
+          command: preview --name preview

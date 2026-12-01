@@ -8,13 +8,14 @@ import OutlineButton from "@/src/components/outline-button";
 const Index = () => {
   return (
     <View className="bg-white pt-safe pb-safe px-5 flex-col flex-1 justify-between">
-      <View className="px-[48px] py-[34px]">
+      <View className="px-[48px] py-[34px] flex-1">
         <Image
           source={require("../../../assets/images/splash-orange.png")}
-          className="w-full"
+          className="w-full h-full"
           style={{ objectFit: "contain" }}
         />
       </View>
+      <View className="flex-1" />
       <View className="flex-col gap-6">
         <LargeButton
           title="Sign Up"
