@@ -106,6 +106,8 @@ const Home = () => {
   const startLocationRef = useRef<TextInput>(null);
   const destinationRef = useRef<TextInput>(null);
   const rideCodeSheetRef = useRef<BottomSheetModal>(null);
+  const firstLocationUpdate = useRef<boolean>(true);
+  const edited = useRef<boolean>(false);
 
   const [code, setCode] = useState<string>("");
   const [viewRideDisabled, setViewRideDisabled] = useState<boolean>(false);
@@ -127,8 +129,6 @@ const Home = () => {
   const [focusedInput, setFocusedInput] = useState<"pickup" | "dropoff">(
     "pickup",
   );
-  const [firstLocationUpdate, setFirstLocationUpdate] = useState<boolean>(true);
-  const [edited, setEdited] = useState<boolean>(false);
   const [, setIsInputFocused] = useState<boolean>(false);
   const [pickupList, setPickupList] = useState<LocationType[]>([]);
   const [dropoffList, setDropoffList] = useState<LocationType[]>([]);
@@ -175,9 +175,9 @@ const Home = () => {
     });
     setLocation(location);
 
-    if (firstLocationUpdate) {
+    if (firstLocationUpdate.current) {
       centerMapOnLocation(location);
-      setFirstLocationUpdate(false);
+      firstLocationUpdate.current = false;
     }
 
     const userLat = location.coords.latitude;
@@ -219,11 +219,13 @@ const Home = () => {
         `(id=${nearest.id})`,
       );
       setUserLocationLabel(nearest.name);
-      if (!edited) {
+      if (!edited.current) {
         // if the user has started editing ignore this
+        startLocationRef.current?.setNativeProps({ text: nearest.name }); // imperatively update text input because it crashes otherwise????
         setPickupLocationText(nearest.name);
-        setStartAddress(nearest.address);
+        setPickupList(getMatchingPickupLocations(nearest.name));
         setPickupLocation(nearest);
+        setStartAddress(nearest.address);
         setFocusedInput("dropoff");
       }
     }
@@ -252,6 +254,7 @@ const Home = () => {
       console.error("location denied");
       return;
     } else {
+      await getLocation();
       return setInterval(getLocation, 1000 * 20);
     }
   };
@@ -391,7 +394,7 @@ const Home = () => {
   };
 
   const clickedPickupLocation = (location: LocationType) => () => {
-    setEdited(true);
+    edited.current = true;
     setPickupLocationText(location.name);
     setStartAddress(location.address);
     setPickupLocation(location);
@@ -405,7 +408,7 @@ const Home = () => {
   };
 
   const clickedDropoffLocation = (location: LocationType) => () => {
-    setEdited(true);
+    edited.current = true;
     setDropoffText(location.name);
     setDropoffAddress(location.address);
     setDropoffLocation(location);
@@ -661,7 +664,7 @@ const Home = () => {
                     <TextInput
                       ref={startLocationRef}
                       onFocus={() => {
-                        setEdited(true);
+                        edited.current = true;
                         setFocusedInput("pickup");
                         setIsInputFocused(true);
                         snapIndex !== 2 && sheetRef.current?.expand();
@@ -704,7 +707,7 @@ const Home = () => {
                     <TextInput
                       ref={destinationRef}
                       onFocus={() => {
-                        setEdited(true);
+                        edited.current = true;
                         setFocusedInput("dropoff");
                         setIsInputFocused(true);
                         snapIndex !== 2 && sheetRef.current?.expand();
